@@ -148,6 +148,7 @@ export const koApp: AppDictionary = {
   'modal.invite.generating': '생성 중...',
   'modal.invite.ready': '{email} ({role}) 초대 링크가 준비되었습니다',
   'modal.invite.errorTitle': '초대 실패',
+  'modal.invite.alreadyMember': '이 이메일 주소의 사용자는 이미 이 조직의 구성원입니다.',
 
   'auth.subtitle.invite': '{orgName} 조직에 초대되었습니다',
   'auth.subtitle.setup': '초기 Owner 계정을 만들어 멀티테넌트 워크스페이스와 RBAC을 활성화하세요',

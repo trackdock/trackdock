@@ -148,6 +148,7 @@ export const deApp: AppDictionary = {
   'modal.invite.generating': 'Wird erzeugt...',
   'modal.invite.ready': 'Einladung bereit für {email} ({role})',
   'modal.invite.errorTitle': 'Einladung fehlgeschlagen',
+  'modal.invite.alreadyMember': 'Die Person mit dieser E-Mail-Adresse ist bereits Mitglied dieser Organisation.',
 
   'auth.subtitle.invite': 'Du wurdest eingeladen, {orgName} beizutreten',
   'auth.subtitle.setup': 'Erstelle das erste Owner-Konto für Multi-Tenant-Workspaces & RBAC',

@@ -148,6 +148,7 @@ export const jaApp: AppDictionary = {
   'modal.invite.generating': '発行中...',
   'modal.invite.ready': '{email} ({role}) への招待リンクを作成しました',
   'modal.invite.errorTitle': '招待に失敗しました',
+  'modal.invite.alreadyMember': 'このメールアドレスのユーザーはすでにこの組織に参加しています。',
 
   'auth.subtitle.invite': '{orgName} へ招待されています',
   'auth.subtitle.setup': '最初のオーナーアカウントを作成してマルチテナントとRBACを有効化します',

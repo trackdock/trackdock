@@ -148,6 +148,7 @@ export const frApp: AppDictionary = {
   'modal.invite.generating': 'Génération...',
   'modal.invite.ready': 'Invitation prête pour {email} ({role})',
   'modal.invite.errorTitle': 'Échec de l’invitation',
+  'modal.invite.alreadyMember': 'La personne associée à cette adresse e-mail fait déjà partie de cette organisation.',
 
   'auth.subtitle.invite': 'Vous êtes invité à rejoindre {orgName}',
   'auth.subtitle.setup': 'Créez le compte Owner initial pour activer les espaces multi-tenant & RBAC',

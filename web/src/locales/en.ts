@@ -157,6 +157,7 @@ export const enApp = {
   'modal.invite.generating': 'Generating...',
   'modal.invite.ready': 'Invite ready for {email} ({role})',
   'modal.invite.errorTitle': 'Invite failed',
+  'modal.invite.alreadyMember': 'The user with this email address is already a member of this organization.',
 
   // Auth & Invitations
   'auth.subtitle.invite': 'You have been invited to join {orgName}',

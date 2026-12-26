@@ -148,6 +148,7 @@ export const zhTwApp: AppDictionary = {
   'modal.invite.generating': '產生中...',
   'modal.invite.ready': '已為 {email} ({role}) 產生邀請連結',
   'modal.invite.errorTitle': '邀請失敗',
+  'modal.invite.alreadyMember': '此電子郵件地址的使用者已加入目前的組織。',
 
   'auth.subtitle.invite': '您受邀加入組織 {orgName}',
   'auth.subtitle.setup': '建立首位 Owner 帳號以啟用多租戶工作區與 RBAC 權限',

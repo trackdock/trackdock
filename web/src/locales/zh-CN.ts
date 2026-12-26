@@ -148,6 +148,7 @@ export const zhCnApp: AppDictionary = {
   'modal.invite.generating': '生成中...',
   'modal.invite.ready': '已为 {email} ({role}) 生成邀请链接',
   'modal.invite.errorTitle': '邀请失败',
+  'modal.invite.alreadyMember': '该邮箱对应的用户已加入当前组织。',
 
   'auth.subtitle.invite': '你受邀加入组织 {orgName}',
   'auth.subtitle.setup': '创建首个 Owner 账号以开启多租户工作区与 RBAC 权限',

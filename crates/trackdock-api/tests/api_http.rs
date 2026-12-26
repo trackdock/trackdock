@@ -1568,10 +1568,11 @@ async fn multi_tenancy_org_isolation_invitations_and_rbac() {
     assert_eq!(status, StatusCode::UNAUTHORIZED);
 
     // 5. Organization Invitations + RBAC progression (read -> write -> admin)
+    let invites_path = format!("/v1/orgs/{org_a_id}/invites");
     let (status, invite) = send_authed_json(
         &app,
         Method::POST,
-        &format!("/v1/orgs/{org_a_id}/invites"),
+        &invites_path,
         Some(&token_a),
         None,
         Some(json!({ "email": "carol@tenant-a.test", "role": "read" })),
@@ -1615,6 +1616,25 @@ async fn multi_tenancy_org_isolation_invitations_and_rbac() {
     let user_c_id = reg_c["user"]["id"].as_str().unwrap().to_string();
     assert_eq!(reg_c["orgs"][0]["org"]["id"], org_a_id);
     assert_eq!(reg_c["orgs"][0]["role"], "read");
+
+    let (status, rejected) = send_authed_json(
+        &app,
+        Method::POST,
+        &invites_path,
+        Some(&token_a),
+        None,
+        Some(json!({ "email": "  CAROL@tenant-a.test ", "role": "admin" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "{rejected}");
+    assert_eq!(
+        rejected["error"],
+        "invalid input: user is already a member of this organization"
+    );
+    let (status, pending) =
+        send_authed_json(&app, Method::GET, &invites_path, Some(&token_a), None, None).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(pending["invites"], json!([]));
 
     // Carol (`read`) CAN query Tenant A analytics
     let (status, _) = send_authed_json(
@@ -2602,7 +2622,11 @@ async fn bootstrap_and_invitation_are_transactional() {
     assert_ne!(a.is_ok(), b.is_ok());
     let (user, personal) = a.or(b).unwrap();
     assert!(!personal);
-    let org = store.list_all_orgs().await.unwrap().remove(0);
+    let other = store
+        .create_user("other@example.test", "Other", "hash")
+        .await
+        .unwrap();
+    let (org, _, _) = store.create_org("Other", other.id).await.unwrap();
     let inv = store
         .create_org_invite(
             org.id,
@@ -2617,6 +2641,11 @@ async fn bootstrap_and_invitation_are_transactional() {
         .register_user(&user.email, "Duplicate", "hash", Some(&inv), false, None)
         .await
         .is_err());
+    // Membership can change between issuing an invitation and accepting it.
+    store
+        .upsert_org_member(org.id, user.id, trackdock_core::OrgRole::Owner)
+        .await
+        .unwrap();
     assert_eq!(
         store.accept_invite(&inv, &user).await.unwrap(),
         trackdock_core::OrgRole::Owner

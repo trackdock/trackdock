@@ -420,6 +420,7 @@ export function InviteMemberModal({
     if (!email.includes('@')) return;
     setSubmitting(true);
     setError('');
+    setCreatedInvite(null);
     try {
       const inv = await trackdockApi.createOrgInvite(orgId, email.trim(), role);
       setCreatedInvite(inv);
@@ -427,7 +428,10 @@ export function InviteMemberModal({
       toast.success(`Invite link created for ${inv.email}`);
       await onInvited();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to create invite');
+      const message = err instanceof Error ? err.message : t('modal.invite.errorTitle');
+      setError(message === 'invalid input: user is already a member of this organization'
+        ? t('modal.invite.alreadyMember')
+        : message);
     } finally {
       setSubmitting(false);
     }

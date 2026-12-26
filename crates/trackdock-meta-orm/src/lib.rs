@@ -2347,15 +2347,31 @@ impl MetadataStore for SeaOrmMetadataStore {
         invited_by: Option<Uuid>,
         expires_at_ms: i64,
     ) -> TrackdockResult<OrgInviteRecord> {
+        let tx = self.write_db.begin().await.map_err(map_db)?;
+        // Membership changes lock the same organization in lock_membership.
         let org = organizations::Entity::find_by_id(org_id)
-            .one(&self.read_db)
+            .lock_exclusive()
+            .one(&tx)
             .await
             .map_err(map_db)?
             .ok_or_else(|| TrackdockError::NotFound("organization not found".into()))?;
+        let normalized_email = email.trim().to_ascii_lowercase();
+        if org_members::Entity::find()
+            .inner_join(users::Entity)
+            .filter(org_members::Column::OrgId.eq(org_id))
+            .filter(users::Column::Email.eq(&normalized_email))
+            .one(&tx)
+            .await
+            .map_err(map_db)?
+            .is_some()
+        {
+            return Err(TrackdockError::InvalidInput(
+                "user is already a member of this organization".into(),
+            ));
+        }
         let id = Uuid::now_v7();
         let now = Utc::now().timestamp_millis();
         let token = format!("inv_{}", Uuid::new_v4().simple());
-        let normalized_email = email.trim().to_ascii_lowercase();
 
         org_invitations::ActiveModel {
             id: Set(id),
@@ -2368,9 +2384,10 @@ impl MetadataStore for SeaOrmMetadataStore {
             accepted_at: Set(None),
             created_at: Set(now),
         }
-        .insert(&self.write_db)
+        .insert(&tx)
         .await
         .map_err(map_db)?;
+        tx.commit().await.map_err(map_db)?;
 
         Ok(OrgInviteRecord {
             id,

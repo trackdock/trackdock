@@ -148,6 +148,7 @@ export const esApp: AppDictionary = {
   'modal.invite.generating': 'Generando...',
   'modal.invite.ready': 'Invitación lista para {email} ({role})',
   'modal.invite.errorTitle': 'Error al invitar',
+  'modal.invite.alreadyMember': 'La persona con este correo electrónico ya pertenece a esta organización.',
 
   'auth.subtitle.invite': 'Te han invitado a unirte a {orgName}',
   'auth.subtitle.setup': 'Crea la cuenta Owner inicial para activar espacios multi-tenant y RBAC',
